@@ -6,9 +6,10 @@
 - Unity 6000.7.0f1 (6.7 LTS)、URP 17.7.0
 - Blender 5.2.6 LTS（ローカル制作基準）
 - Windows PC / 1920×1080。120 FPS目標、60 FPS維持目標（未計測）
-- 現在のゲーム実装は初期構築段階です。
+- v0.1.0の戦闘プロトタイプを開発中です。Unity実機でのコンパイル・Play Modeは未検証です。
 
 ## 開発
+- [v0.1.0 試遊手順・実機QA](Docs/V0_1_0_PROTOTYPE.md)
 - `main`：安定版 / `develop`：開発統合用 / `feature/*`：個別作業
 - [AI開発ルール](AGENTS.md) / [クラウド開発ガイド](Docs/CLOUD_DEVELOPMENT.md) / [公開前チェック](PUBLICATION.md)
 - Unity Hubでプロジェクトルートを開き、指定バージョンで復元する。Library等の生成物はGitに含めない。
