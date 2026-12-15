@@ -1,0 +1,25 @@
+name: Cloud project checks
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  repository-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: Validate tracked Unity project
+        run: python3 Tools/check_cloud.py
+      - name: Test validation logic
+        run: python3 -m unittest discover -s Tools/tests -v
